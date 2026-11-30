@@ -4,7 +4,6 @@ import { useState, type KeyboardEvent } from 'react';
 import {
   ApiError,
   formatCurrency,
-  formatDayMonth,
   getCategoryColor,
   parseAmount,
   type Category,
@@ -170,7 +169,6 @@ export function EntryRow({
       }}
       className="flex cursor-pointer items-center gap-3 border-b border-divider py-2.5 text-sm hover:bg-surface"
     >
-      <span className="w-10 shrink-0 text-xs text-neutral-700">{formatDayMonth(expense.date)}</span>
       <span
         className="size-2.5 shrink-0"
         style={{ backgroundColor: category ? getCategoryColor(category.order) : undefined }}

@@ -8,7 +8,8 @@ preciso. Cada etapa vai pra produção sozinha pela Vercel ao mergear na `main`,
 A única ideia que exigiria backend (orçamento por categoria, precisa de migration) ficou de fora,
 em §4.
 
-**Andamento:** 14.8 feita em 2026-11-24; 14.3 e 14.10 em 2026-11-26 (logs em `docs/log/`). O resto
+**Andamento:** 14.8 feita em 2026-11-24; 14.3 e 14.10 em 2026-11-26; 14.11 em 2026-11-30 (logs em
+`docs/log/`). O resto
 aguarda aprovação do protótipo.
 
 ## 0. Diagnóstico (o que motivou o plano)
@@ -150,6 +151,15 @@ Fora do plano original, pedido em 2026-11-26. Só aparência, log em
 - Alturas de botão e campo: 44 px no celular, 40 px no desktop.
 - Espaçamento de letras em maiúsculas: só `.08em` e `.1em`.
 - `theme-color` acompanhando o tema; ponto do logo vira quadrado, igual ao favicon.
+
+
+### 14.11 — Lançamentos separados por dia ✅
+
+Fora do plano original, pedido em 2026-11-30 (opção A do protótipo). Log em
+[fase-14-11-lista-por-dia.md](log/fase-14-11-lista-por-dia.md).
+
+- A lista agrupa por dia, com "Hoje"/"Ontem" ou "Sáb, 28 nov" e o total do dia no cabeçalho.
+- A coluna de data saiu das linhas.
 
 ### 14.9 — PWA instalável (opcional)
 

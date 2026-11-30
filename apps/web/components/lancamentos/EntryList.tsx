@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import {
   ApiError,
   formatCurrency,
+  formatWeekdayDayMonth,
+  localDateKey,
   monthShortLabel,
   type Category,
   type Expense,
@@ -13,6 +15,36 @@ import { SectionLabel } from '@/components/ui/section-label';
 import { api } from '@/lib/api-client';
 import { EntryFilters } from './EntryFilters';
 import { EntryRow } from './EntryRow';
+
+interface DayGroup {
+  key: string;
+  expenses: Expense[];
+  total: number;
+}
+
+function groupByDay(expenses: Expense[]): DayGroup[] {
+  const groups: DayGroup[] = [];
+  for (const expense of expenses) {
+    const key = expense.date.slice(0, 10);
+    let group = groups.at(-1);
+    if (group?.key !== key) {
+      group = { key, expenses: [], total: 0 };
+      groups.push(group);
+    }
+    group.expenses.push(expense);
+    group.total += Number(expense.amount);
+  }
+  return groups;
+}
+
+function dayHeading(key: string): { label: string; detail?: string } {
+  const now = new Date();
+  const date = formatWeekdayDayMonth(key);
+  if (key === localDateKey(now)) return { label: 'Hoje', detail: date };
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  if (key === localDateKey(yesterday)) return { label: 'Ontem', detail: date };
+  return { label: date };
+}
 
 export function EntryList({
   month,
@@ -78,7 +110,7 @@ export function EntryList({
         onCategoryChange={setCategoryId}
       />
 
-      <div className="mb-2 flex items-baseline justify-between border-b-2 border-text pb-1.5">
+      <div className="flex items-baseline justify-between border-b-2 border-text pb-1.5">
         <SectionLabel>
           {error
             ? 'Não foi possível carregar.'
@@ -96,14 +128,30 @@ export function EntryList({
       )}
 
       {!error &&
-        expenses?.map((expense) => (
-          <EntryRow
-            key={expense.id}
-            expense={expense}
-            categories={categories}
-            onChanged={onChanged}
-          />
-        ))}
+        groupByDay(expenses ?? []).map((group) => {
+          const { label, detail } = dayHeading(group.key);
+          return (
+            <section key={group.key}>
+              <div className="flex items-baseline justify-between border-b border-text pt-4.5 pb-1.5">
+                <h3 className="font-heading text-xs tracking-[.08em] uppercase">
+                  {label}
+                  {detail && <span className="font-normal text-neutral-700"> · {detail}</span>}
+                </h3>
+                <span className="text-xs font-bold text-neutral-700">
+                  {formatCurrency(group.total)}
+                </span>
+              </div>
+              {group.expenses.map((expense) => (
+                <EntryRow
+                  key={expense.id}
+                  expense={expense}
+                  categories={categories}
+                  onChanged={onChanged}
+                />
+              ))}
+            </section>
+          );
+        })}
     </div>
   );
 }

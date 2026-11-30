@@ -39,3 +39,16 @@ export function formatDayMonth(isoDate: string): string {
   const d = new Date(isoDate);
   return `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
 }
+
+/** Data local no formato "YYYY-MM-DD", comparável com `isoDate.slice(0, 10)`. */
+export function localDateKey(date: Date = new Date()): string {
+  return `${currentMonthKey(date)}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+const WEEKDAY_LABELS_PT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+/** "2026-11-28" ou "2026-11-28T00:00:00.000Z" -> "Sáb, 28 nov". UTC pelo mesmo motivo de `formatDayMonth`. */
+export function formatWeekdayDayMonth(isoDate: string): string {
+  const d = new Date(isoDate.slice(0, 10));
+  return `${WEEKDAY_LABELS_PT[d.getUTCDay()]}, ${d.getUTCDate()} ${MONTH_LABELS_PT[d.getUTCMonth()].toLowerCase()}`;
+}
