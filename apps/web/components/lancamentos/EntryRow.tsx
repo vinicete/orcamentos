@@ -53,6 +53,7 @@ export function EntryRow({
   const isPending = expense.status === 'PENDENTE';
   const isColumn = variant === 'column';
   const isFixed = expense.type === 'FIXO';
+  const amountWidth = isColumn ? 'w-[84px]' : 'w-24';
 
   function startEdit() {
     setForm(toEditForm(expense));
@@ -172,32 +173,36 @@ export function EntryRow({
       onKeyDown={(e) => {
         if (e.key === 'Enter') startEdit();
       }}
-      className="flex cursor-pointer items-center gap-3 border-b border-divider py-2.5 text-sm hover:bg-surface"
+      className={`flex cursor-pointer items-center border-b border-divider py-2.5 hover:bg-surface ${
+        isColumn ? 'gap-2 text-[13px]' : 'gap-3 text-sm'
+      }`}
     >
       {isColumn && !isFixed && (
         <span className="w-10 shrink-0 text-xs text-neutral-700">
           {formatDayMonth(expense.date)}
         </span>
       )}
-      <span
-        className="size-2.5 shrink-0"
-        style={{ backgroundColor: category ? getCategoryColor(category.order) : undefined }}
-      />
+      {!isColumn && (
+        <span
+          className="size-2.5 shrink-0"
+          style={{ backgroundColor: category ? getCategoryColor(category.order) : undefined }}
+        />
+      )}
       <span className="min-w-0 flex-1 truncate">{expense.description}</span>
       {!isColumn && (
         <span className="hidden shrink-0 text-xs text-neutral-700 sm:block">{category?.name}</span>
       )}
       {isColumn && isFixed && (
-        <span className="w-20 shrink-0 text-right text-xs text-neutral-700">
+        <span className="w-[72px] shrink-0 text-right text-xs text-neutral-700">
           {expense.budget ? formatCurrency(Number(expense.budget)) : '—'}
         </span>
       )}
       {isPending ? (
-        <span className="w-24 shrink-0 text-right text-xs text-neutral-700 uppercase">
+        <span className={`${amountWidth} shrink-0 text-right text-xs text-neutral-700 uppercase`}>
           — <span className="block text-[11px] tracking-[.08em]">pendente</span>
         </span>
       ) : (
-        <span className="w-24 shrink-0 text-right font-bold">
+        <span className={`${amountWidth} shrink-0 text-right font-bold`}>
           {formatCurrency(Number(expense.amount))}
         </span>
       )}
@@ -208,7 +213,7 @@ export function EntryRow({
           remove();
         }}
         aria-label="Excluir lançamento"
-        className="w-6 shrink-0 cursor-pointer text-center text-neutral-700 hover:text-accent"
+        className="w-5 shrink-0 cursor-pointer text-center text-neutral-700 hover:text-accent"
       >
         ×
       </button>

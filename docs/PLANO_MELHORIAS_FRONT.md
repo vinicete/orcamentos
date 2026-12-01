@@ -166,8 +166,8 @@ Fora do plano original, pedido em 2026-11-30 (opção A do protótipo). Log em
 Fora do plano original, pedido em 2026-12-01. Log em
 [fase-14-12-lista-em-colunas.md](log/fase-14-12-lista-em-colunas.md).
 
-- Botão "Lista | Colunas" nos filtros. "Colunas" mostra fixos, adicionais e cartão lado a lado, como a
-  planilha antiga; "Lista" (padrão) continua igual. A escolha fica salva no navegador.
+- Botão "Lista | Colunas" nos filtros. "Colunas" mostra fixos, adicionais e cartão em três colunas, como
+  a planilha antiga; "Lista" (padrão) continua igual. A escolha fica salva no navegador.
 
 ### 14.9 — PWA instalável (opcional)
 

@@ -9,6 +9,7 @@ function sum(expenses: Expense[], field: 'amount' | 'budget') {
 }
 
 function Column({
+  className = '',
   title,
   summary,
   head,
@@ -16,6 +17,7 @@ function Column({
   categories,
   onChanged,
 }: {
+  className?: string;
   title: string;
   summary: string;
   head?: ReactNode;
@@ -24,7 +26,7 @@ function Column({
   onChanged: () => void;
 }) {
   return (
-    <section className="border-2 border-text">
+    <section className={`border-2 border-text ${className}`}>
       <div className="flex items-baseline justify-between gap-3 border-b-2 border-text px-3 py-2.5">
         <h3 className="font-heading text-[13px] tracking-[.08em] uppercase">{title}</h3>
         <span className="text-xs text-neutral-700">{summary}</span>
@@ -64,38 +66,37 @@ export function EntryColumns({
 
   return (
     <div className="mt-4 @container">
-      <div className="grid items-start gap-5 @2xl:grid-cols-2">
+      <div className="grid items-start gap-4 @2xl:grid-cols-2 @4xl:grid-cols-[1.4fr_1fr_1fr]">
         <Column
+          className="@2xl:col-span-2 @4xl:col-span-1"
           title="Fixos"
-          summary={`${formatCurrency(sum(fixed, 'amount'))} de ${formatCurrency(sum(fixed, 'budget'))}`}
+          summary={formatCurrency(sum(fixed, 'amount'))}
           head={
-            <div className="flex gap-3 border-b border-divider px-3 py-1.5 text-[11px] tracking-[.08em] text-neutral-700 uppercase">
-              <span className="flex-1 pl-[22px]">Nome</span>
-              <span className="w-20 text-right">Orçado</span>
-              <span className="w-24 text-right">Realizado</span>
-              <span className="w-6" />
+            <div className="flex gap-2 border-b border-divider px-3 py-1.5 text-[11px] tracking-[.08em] text-neutral-700 uppercase">
+              <span className="flex-1">Nome</span>
+              <span className="w-[72px] text-right">Orçado</span>
+              <span className="w-[84px] text-right">Realizado</span>
+              <span className="w-5" />
             </div>
           }
           expenses={fixed}
           categories={categories}
           onChanged={onChanged}
         />
-        <div className="flex flex-col gap-5">
-          <Column
-            title="Adicionais"
-            summary={formatCurrency(sum(additional, 'amount'))}
-            expenses={additional}
-            categories={categories}
-            onChanged={onChanged}
-          />
-          <Column
-            title="Cartão"
-            summary={`${formatCurrency(sum(card, 'amount'))} · ${card.length} compra${card.length === 1 ? '' : 's'}`}
-            expenses={card}
-            categories={categories}
-            onChanged={onChanged}
-          />
-        </div>
+        <Column
+          title="Adicionais"
+          summary={formatCurrency(sum(additional, 'amount'))}
+          expenses={additional}
+          categories={categories}
+          onChanged={onChanged}
+        />
+        <Column
+          title="Cartão"
+          summary={formatCurrency(sum(card, 'amount'))}
+          expenses={card}
+          categories={categories}
+          onChanged={onChanged}
+        />
       </div>
     </div>
   );
