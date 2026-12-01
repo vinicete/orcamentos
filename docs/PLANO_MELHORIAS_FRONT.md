@@ -8,8 +8,8 @@ preciso. Cada etapa vai pra produção sozinha pela Vercel ao mergear na `main`,
 A única ideia que exigiria backend (orçamento por categoria, precisa de migration) ficou de fora,
 em §4.
 
-**Andamento:** 14.8 feita em 2026-11-24; 14.3 e 14.10 em 2026-11-26; 14.11 em 2026-11-30 (logs em
-`docs/log/`). O resto
+**Andamento:** 14.8 feita em 2026-11-24; 14.3 e 14.10 em 2026-11-26; 14.11 em 2026-11-30; 14.12 em 2026-12-01
+(logs em `docs/log/`). O resto
 aguarda aprovação do protótipo.
 
 ## 0. Diagnóstico (o que motivou o plano)
@@ -160,6 +160,14 @@ Fora do plano original, pedido em 2026-11-30 (opção A do protótipo). Log em
 
 - A lista agrupa por dia, com "Hoje"/"Ontem" ou "Sáb, 28 nov" e o total do dia no cabeçalho.
 - A coluna de data saiu das linhas.
+
+### 14.12 — Lançamentos em colunas (opcional) ✅
+
+Fora do plano original, pedido em 2026-12-01. Log em
+[fase-14-12-lista-em-colunas.md](log/fase-14-12-lista-em-colunas.md).
+
+- Botão "Lista | Colunas" nos filtros. "Colunas" mostra fixos, adicionais e cartão lado a lado, como a
+  planilha antiga; "Lista" (padrão) continua igual. A escolha fica salva no navegador.
 
 ### 14.9 — PWA instalável (opcional)
 

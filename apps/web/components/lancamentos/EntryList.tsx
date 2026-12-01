@@ -13,6 +13,8 @@ import {
 } from '@orcamento/shared';
 import { SectionLabel } from '@/components/ui/section-label';
 import { api } from '@/lib/api-client';
+import { useListView } from '@/lib/use-list-view';
+import { EntryColumns } from './EntryColumns';
 import { EntryFilters } from './EntryFilters';
 import { EntryRow } from './EntryRow';
 
@@ -63,6 +65,7 @@ export function EntryList({
   const [q, setQ] = useState('');
   const [type, setType] = useState<TipoLancamento | ''>('');
   const [categoryId, setCategoryId] = useState('');
+  const [view, setView] = useListView();
 
   // Debounce simples: evita um GET por tecla digitada na busca.
   useEffect(() => {
@@ -108,6 +111,8 @@ export function EntryList({
         onTypeChange={setType}
         categoryId={categoryId}
         onCategoryChange={setCategoryId}
+        view={view}
+        onViewChange={setView}
       />
 
       <div className="flex items-baseline justify-between border-b-2 border-text pb-1.5">
@@ -127,7 +132,12 @@ export function EntryList({
         <p className="py-6 text-center text-sm text-neutral-700">Nenhum lançamento encontrado.</p>
       )}
 
+      {!error && expenses && expenses.length > 0 && view === 'colunas' && (
+        <EntryColumns expenses={expenses} categories={categories} onChanged={onChanged} />
+      )}
+
       {!error &&
+        view === 'lista' &&
         groupByDay(expenses ?? []).map((group) => {
           const { label, detail } = dayHeading(group.key);
           return (

@@ -1,5 +1,7 @@
+import { Columns2, List } from 'lucide-react';
 import type { Category, TipoLancamento } from '@orcamento/shared';
 import { Input } from '@/components/ui/input';
+import type { ListView } from '@/lib/use-list-view';
 
 type TypeFilterValue = TipoLancamento | '';
 
@@ -41,6 +43,32 @@ function TypeFilter({
   );
 }
 
+const VIEW_OPTIONS = [
+  { value: 'lista', label: 'Lista', Icon: List },
+  { value: 'colunas', label: 'Colunas', Icon: Columns2 },
+] as const;
+
+function ViewToggle({ value, onChange }: { value: ListView; onChange: (view: ListView) => void }) {
+  return (
+    <div role="group" aria-label="Visualização" className="flex border border-divider">
+      {VIEW_OPTIONS.map(({ value: option, label, Icon }) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={value === option}
+          onClick={() => onChange(option)}
+          className={`flex cursor-pointer items-center gap-1.5 border-r border-divider px-3 py-2 text-xs font-heading tracking-[.08em] whitespace-nowrap uppercase last:border-r-0 ${
+            value === option ? 'bg-text text-bg' : 'bg-transparent text-text'
+          }`}
+        >
+          <Icon aria-hidden="true" className="size-3.5" />
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function EntryFilters({
   categories,
   q,
@@ -49,6 +77,8 @@ export function EntryFilters({
   onTypeChange,
   categoryId,
   onCategoryChange,
+  view,
+  onViewChange,
 }: {
   categories: Category[];
   q: string;
@@ -57,6 +87,8 @@ export function EntryFilters({
   onTypeChange: (type: TypeFilterValue) => void;
   categoryId: string;
   onCategoryChange: (categoryId: string) => void;
+  view: ListView;
+  onViewChange: (view: ListView) => void;
 }) {
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2.5">
@@ -79,6 +111,7 @@ export function EntryFilters({
           </option>
         ))}
       </select>
+      <ViewToggle value={view} onChange={onViewChange} />
     </div>
   );
 }
